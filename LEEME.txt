@@ -1,0 +1,9 @@
+La Partitura de San Borondón · versión 2 (borrador)
+
+Para instalarlo como app (PWA) tiene que estar en una web con https:
+1. Entra en https://app.netlify.com/drop
+2. Arrastra la carpeta San_Borondon_v2 entera.
+3. Abre el enlace que te da en el móvil y elige "Añadir a pantalla de inicio".
+Después de abrirlo una vez con internet, funciona sin conexión.
+
+Para probarlo en el ordenador sin instalar: abre index.html con Chrome o Edge.
