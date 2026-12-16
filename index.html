@@ -98,6 +98,27 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;font-weight:
 #jumpb:active{transform:translateY(3px)}
 #fire:active{transform:translateY(4px);box-shadow:0 2px 0 #7a5f00}
 #act{bottom:calc(122px + var(--sb))!important}
+/* mando en pantalla */
+#vpad{display:none;position:absolute;inset:auto 0 0 0;height:0;pointer-events:none;z-index:6}
+body.vpad #vpad{display:block}body.vpad #fire,body.vpad #jumpb{display:none!important}
+body.vpad #act{bottom:calc(196px + var(--sb))!important}body.vpad #mini{bottom:calc(196px + var(--sb))}
+body.vpad #hint{bottom:calc(196px + var(--sb))}
+.vp-d{position:absolute;left:calc(16px + var(--sl));bottom:calc(16px + var(--sb));width:164px;height:164px;pointer-events:auto;touch-action:none;border-radius:50%;background:rgba(10,20,28,.35);border:2px solid rgba(255,255,255,.18)}
+.vp-d i{position:absolute;background:linear-gradient(#3a4650,#1b232a);border:2px solid rgba(255,255,255,.35);box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.vp-d i.h{left:16px;right:16px;top:58px;height:48px;border-radius:10px}.vp-d i.v{top:16px;bottom:16px;left:58px;width:48px;border-radius:10px}
+.vp-d em{position:absolute;color:rgba(255,255,255,.75);font-style:normal;font-size:16px;line-height:1;transition:color .08s}
+.vp-d em.on{color:#ffd54a;text-shadow:0 0 8px #ffd54a}
+.vp-d .cu{left:73px;top:24px}.vp-d .cd{left:73px;bottom:24px}.vp-d .cl{left:24px;top:74px}.vp-d .cr{right:24px;top:74px}
+.vp-b{position:absolute;right:calc(14px + var(--sr));bottom:calc(14px + var(--sb));width:176px;height:176px;pointer-events:none}
+.vp-b button{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle at 40% 35%,#4a5862,#1b232a);border:2px solid rgba(255,255,255,.35);box-shadow:0 5px 0 rgba(0,0,0,.5);font:800 26px/1 'Source Sans 3',sans-serif;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vp-b button small{font-size:10px;color:#dfe8ee;font-weight:700;margin-top:1px}
+.vp-b button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.5);filter:brightness(1.35)}
+.vp-b .bt{left:57px;top:0;color:#3ddc84}.vp-b .bo{right:0;top:57px;color:#ff5a5a}.vp-b .bx{left:57px;bottom:0;color:#6fb2ff}.vp-b .bs{left:0;top:57px;color:#ff8ad8}
+.vp-o{position:absolute;right:calc(200px + var(--sr));bottom:calc(14px + var(--sb));pointer-events:auto;min-height:34px;padding:4px 14px;border-radius:99px;background:rgba(10,20,28,.6);color:#fff;border:1px solid rgba(255,255,255,.35);font:700 12px 'Source Sans 3',sans-serif}
+body.vpad.inlevel #inst{bottom:calc(196px + var(--sb))}
+@media (max-height:440px){.vp-d{transform:scale(.8);transform-origin:left bottom}.vp-b{transform:scale(.8);transform-origin:right bottom}.vp-o{right:calc(170px + var(--sr))}body.vpad #act,body.vpad #mini{bottom:calc(160px + var(--sb))!important}}
+@media (max-width:560px){.vp-o{right:calc(14px + var(--sr));bottom:calc(178px + var(--sb))}}
+@media (max-width:400px){.vp-d{transform:scale(.88);transform-origin:left bottom}.vp-b{transform:scale(.88);transform-origin:right bottom}}
 .ctl{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:520px}
 .ctl .r{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .ctl button{min-height:44px;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600}
@@ -232,6 +253,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;font-weight:
  <div id="joy"><b></b></div>
  <div class="hint" id="hint"></div>
  <div class="lq" id="lq"><b id="lqz" style="display:none"></b><span id="lqs"></span><button id="lqp">♪ Escuchar</button><button id="lqd">🐾 Sentarse</button><button id="lqc" style="display:none">🃏 Comodín</button><button id="lqx">Salir</button></div>
+ <div id="vpad"><div class="vp-d" id="vpD"><i class="h"></i><i class="v"></i><em class="cu">▲</em><em class="cd">▼</em><em class="cl">◀</em><em class="cr">▶</em></div><div class="vp-b"><button class="bt" data-k="jump">△<small>Saltar</small></button><button class="bo" data-k="fire">○<small>Onda</small></button><button class="bx" data-k="ok">✕<small>Entrar</small></button><button class="bs" data-k="lis">□<small>Escuchar</small></button></div><button class="vp-o" id="vpO">Options · Pausa</button></div>
  <button id="fire" aria-label="Disparar onda">Onda</button>
  <button id="jumpb" aria-label="Saltar">Salto</button>
  <button class="btn" id="act"></button>
@@ -727,7 +749,7 @@ const bub=[];
 const keys={};let joy=null;
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(mode==='world'&&!C&&!menuOn&&(e.key==='Enter'||e.key.toLowerCase()==='e')){if(near!=null){e.preventDefault();$('#act').click()}}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
-cv.addEventListener('pointerdown',e=>{ainit();cv.setPointerCapture(e.pointerId);joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};const j=$('#joy');j.style.display='block';j.style.left=e.clientX+'px';j.style.top=e.clientY+'px';j.firstElementChild.style.transform='';$('#hint').style.opacity=0});
+cv.addEventListener('pointerdown',e=>{ainit();if(P.ctrl==='vpad')return;cv.setPointerCapture(e.pointerId);joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};const j=$('#joy');j.style.display='block';j.style.left=e.clientX+'px';j.style.top=e.clientY+'px';j.firstElementChild.style.transform='';$('#hint').style.opacity=0});
 cv.addEventListener('pointermove',e=>{if(!joy||e.pointerId!==joy.id)return;let dx=e.clientX-joy.x,dy=e.clientY-joy.y;const d=Math.hypot(dx,dy),m=50;if(d>m){dx*=m/d;dy*=m/d}joy.dx=dx/m;joy.dy=dy/m;$('#joy').firstElementChild.style.transform=`translate(${dx}px,${dy}px)`});
 const endJoy=e=>{if(joy&&e.pointerId===joy.id){joy=null;$('#joy').style.display='none'}};
 cv.addEventListener('pointerup',endJoy);cv.addEventListener('pointercancel',endJoy);
@@ -743,7 +765,7 @@ let near=null,last=0,started=false,hintShown=false;
 function enterWorld(fromIntro){show('world');resize();renderHUD();music('sea');
  if(!started){started=true;requestAnimationFrame(frame)}
  last=performance.now();
- setTimeout(()=>say(P.done.length?`Bienvenido de nuevo. Llevas ${P.done.length} de 12 fragmentos.`:'Arrastra el dedo para que GRAC nade. Cada luz de color es un rincón con un fragmento del himno.',8000),fromIntro?900:300);
+ setTimeout(()=>say(P.done.length?`Bienvenido de nuevo. Llevas ${P.done.length} de 12 fragmentos.`:(P.ctrl==='vpad'?'Usa la cruceta para que GRAC nade y ✕ para entrar.':P.ctrl==='pad'?'Usa el stick o la cruceta para que GRAC nade.':P.ctrl==='keys'?'Usa las flechas para que GRAC nade.':'Arrastra el dedo para que GRAC nade.')+' Cada luz de color es un rincón con un fragmento del himno.',8000),fromIntro?900:300);
  if(!P.done.length)setTimeout(()=>{if(mode==='world'&&!C)say('¡Ojo con las sombras de ojos rojos! Son tibicenas: si te tocan, pierdes aire.',7000)},10000)}
 
 function frame(ts){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.05,(ts-last)/1000));last=ts;pollPad();
@@ -867,8 +889,8 @@ function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n
 
 
 /* ---------- controles: táctil, teclado, mando ---------- */
-const CTL={touch:['Táctil','Arrastra el dedo para nadar · botón amarillo «Onda» para disparar · botón verde «Salto» para saltar.'],keys:['Teclado','Flechas o WASD para nadar · Espacio o J para disparar · K o Mayúsculas para saltar · Intro para entrar · Esc para pausa.'],pad:['Mando','Flechas (cruceta) o stick para moverte · ✕ para entrar y pasar página · △ para saltar · ○ o R2 para disparar · □ para escuchar · Options para pausa.']};
-if(!P.ctrl)P.ctrl=('ontouchstart' in window||navigator.maxTouchPoints>0)?'touch':'keys';
+const CTL={touch:['Táctil sencillo','Arrastra el dedo para nadar · botón amarillo «Onda» para disparar · botón verde «Salto» para saltar.'],vpad:['Táctil','Mando en pantalla: cruceta para moverte · ✕ entrar · △ saltar · ○ disparar · □ escuchar · Options para pausa.'],keys:['Teclado','Flechas o WASD para nadar · Espacio o J para disparar · K o Mayúsculas para saltar · Intro para entrar · Esc para pausa.'],pad:['Mando','Flechas (cruceta) o stick para moverte · ✕ para entrar y pasar página · △ para saltar · ○ o R2 para disparar · □ para escuchar · Options para pausa.']};
+if(!P.ctrl)P.ctrl=('ontouchstart' in window||navigator.maxTouchPoints>0)?'vpad':'keys';if(P.ctrl==='touch'&&!P.vpm){P.ctrl='vpad'}P.vpm=1;
 function padKind(id){id=(id||'').toLowerCase();if(/054c|playstation|dualshock|dualsense|ps[345]/.test(id)||(/wireless controller/.test(id)&&!/xbox|045e/.test(id)))return 'ps';if(/057e|nintendo|pro controller|joy-con|switch/.test(id))return 'nin';if(/xbox|045e|xinput/.test(id))return 'xb';return 'gen'}
 const PADL={ps:{ok:'✕',back:'○',fire:'○, R1 o R2',jump:'△',menu:'Options',lis:'□'},xb:{ok:'A',back:'B',fire:'B, RB o RT',jump:'Y',menu:'Menú (Start)',lis:'X'},nin:{ok:'B',back:'A',fire:'A, R o ZR',jump:'X',menu:'+',lis:'Y'},gen:{ok:'el botón de abajo',back:'el botón derecho',fire:'el botón derecho o los gatillos',jump:'el botón de arriba',menu:'Start',lis:'el botón izquierdo'}};
 let padK='gen';const PL=()=>PADL[padK];
@@ -876,10 +898,11 @@ function padText(){const l=PL();return `Flechas (cruceta) o stick para moverte �
 let padOn=false,padName='',padBlock='';
 if(!navigator.getGamepads)padBlock='Este navegador no ofrece mandos.';else{try{navigator.getGamepads()}catch(e){padBlock='El navegador bloquea el mando dentro de esta ventana: ábrelo a pantalla completa en su propia pestaña.'}}
 addEventListener('gamepadconnected',e=>{padName=(e.gamepad.id||'').split('(')[0].trim().slice(0,40);pollPad()});addEventListener('gamepaddisconnected',()=>pollPad());
-function ctlUI(sel){const el=$(sel);if(!el)return;el.innerHTML=`<small>¿Cómo vas a jugar?</small><div class="r">${Object.entries(CTL).map(([k,v])=>`<button data-c="${k}" aria-pressed="${P.ctrl===k}">${v[0]}</button>`).join('')}</div><small>${CTL[P.ctrl][1]}${P.ctrl==='pad'?(padBlock?`<br>${padBlock}`:padOn?`<br>Mando conectado: ${padName.replace(/[<>&]/g,'')}`:'<br>Conecta el mando (USB o Bluetooth) y pulsa cualquier botón.'):''}</small>`;
- el.querySelectorAll('button').forEach(b=>b.onclick=()=>{P.ctrl=b.dataset.c;save();ctlUI(sel);hintText()})}
-function hintText(){{const n=$('#inext');if(n)n.textContent=padOn?`Pulsa ${PL().ok} para continuar · ${PL().menu} para saltar`:'Toca para continuar'}$('#hint').textContent=P.ctrl==='pad'?`Stick para nadar · ${PL().ok} para entrar`:P.ctrl==='keys'?'Flechas o WASD para nadar · Intro para entrar':'Arrastra el dedo para nadar'}
-ctlUI('#ctlT');hintText();
+function ctlUI(sel){const el=$(sel);if(!el)return;el.innerHTML=`<small>¿Cómo vas a jugar?</small><div class="r">${['vpad','touch','keys','pad'].filter(k=>k!=='touch'||sel!=='#ctlT').map(k=>`<button data-c="${k}" aria-pressed="${P.ctrl===k||(sel==='#ctlT'&&k==='vpad'&&P.ctrl==='touch')}">${CTL[k][0]}</button>`).join('')}</div><small>${CTL[P.ctrl][1]}${P.ctrl==='pad'?(padBlock?`<br>${padBlock}`:padOn?`<br>Mando conectado: ${padName.replace(/[<>&]/g,'')}`:'<br>Conecta el mando (USB o Bluetooth) y pulsa cualquier botón.'):''}</small>`;
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{P.ctrl=b.dataset.c;save();ctlUI(sel);hintText();vpApply()})}
+function vpApply(){document.body.classList.toggle('vpad',P.ctrl==='vpad')}
+function hintText(){{const n=$('#inext');if(n)n.textContent=padOn?`Pulsa ${PL().ok} para continuar · ${PL().menu} para saltar`:'Toca para continuar'}$('#hint').textContent=P.ctrl==='vpad'?'Cruceta para nadar · ✕ para entrar':P.ctrl==='pad'?`Stick para nadar · ${PL().ok} para entrar`:P.ctrl==='keys'?'Flechas o WASD para nadar · Intro para entrar':'Arrastra el dedo para nadar'}
+ctlUI('#ctlT');hintText();vpApply();
 requestAnimationFrame(t=>{last=t;started=true;requestAnimationFrame(frame)});
 const gpd={ix:0,iy:0,b:[],ov:null};
 function pollPad(){let p=null;try{const ps=navigator.getGamepads?navigator.getGamepads():[];let best=null;for(const q of ps)if(q&&q.connected){if(!best)best=q;if(q.buttons.some(b=>b&&b.pressed)||q.axes.some(v=>Math.abs(v)>.5)){best=q;break}}p=best}catch(e){}
@@ -921,7 +944,7 @@ function activate(el){if(el.matches('.pl,#pad'))el.dispatchEvent(new Event('poin
 function togglePause(){if(mode!=='world')return;if(menuOn)closeMenu();else if(!$('#ch').classList.contains('on'))openMenu()}
 addEventListener('keydown',e=>{if(e.key==='Escape')togglePause();if(mode==='world'&&!activeOverlay()&&(e.key==='Shift'||e.key.toLowerCase()==='k'||e.key.toLowerCase()==='c')){e.preventDefault();jump()}if(mode==='world'&&!activeOverlay()&&(e.key===' '||e.key.toLowerCase()==='j'||e.key.toLowerCase()==='x')){e.preventDefault();fire()}if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.matches('.pl,#pad')){e.preventDefault();activate(document.activeElement)}});
 function inp(){let ix=0,iy=0;if(keys.arrowleft||keys.a)ix--;if(keys.arrowright||keys.d)ix++;if(keys.arrowup||keys.w)iy--;if(keys.arrowdown||keys.s)iy++;
- if(joy){ix=joy.dx;iy=joy.dy}if(Math.abs(gpd.ix)>0||Math.abs(gpd.iy)>0){ix=gpd.ix;iy=gpd.iy}
+ if(joy){ix=joy.dx;iy=joy.dy}if(Math.abs(gpd.ix)>0||Math.abs(gpd.iy)>0){ix=gpd.ix;iy=gpd.iy}if(vp.on){ix=vp.ix;iy=vp.iy}
  const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m}return{ix,iy}}
 
 /* ---------- disparo: ondas sonoras ---------- */
@@ -1851,6 +1874,23 @@ function levelMusic(i,fast){if(!A.c||!A.on)return;if(L)L.musFast=!!fast;const M=
   if(M.pad&&k%32===0)pad([deg(ch)/2,deg(ch+2)/2,deg(ch+4)/2],t,e*32,.025,b);k++})}
 
 $('#jumpb').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+/* mando en pantalla: cruceta + botones △ ○ ✕ □ */
+const vp={on:false,ix:0,iy:0,id:null};
+(function(){const D=$('#vpD');const ems={u:D.querySelector('.cu'),d:D.querySelector('.cd'),l:D.querySelector('.cl'),r:D.querySelector('.cr')};
+ const set=(x,y)=>{vp.ix=x;vp.iy=y;vp.on=!!(x||y);ems.u.classList.toggle('on',y<0);ems.d.classList.toggle('on',y>0);ems.l.classList.toggle('on',x<0);ems.r.classList.toggle('on',x>0)};
+ const upd=e=>{const r=D.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);if(d<14){set(0,0);return}
+  const a=Math.atan2(dy,dx),k=Math.round(a/(Math.PI/4));const dirs={0:[1,0],1:[1,1],2:[0,1],3:[-1,1],4:[-1,0],'-4':[-1,0],'-3':[-1,-1],'-2':[0,-1],'-1':[1,-1]};let [x,y]=dirs[k];if(x&&y){x*=.7071;y*=.7071}set(x,y)};
+ D.addEventListener('pointerdown',e=>{e.preventDefault();ainit();D.setPointerCapture(e.pointerId);vp.id=e.pointerId;upd(e);$('#hint').style.opacity=0});
+ D.addEventListener('pointermove',e=>{if(e.pointerId===vp.id)upd(e)});
+ const end=e=>{if(e.pointerId===vp.id){vp.id=null;set(0,0)}};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>D.addEventListener(ev,end));
+ let fh=null;
+ const act={jump:()=>{if(L&&L.pause){if(L.pt>.6)orgClose();return}jump()},
+  fire:()=>{if(L&&L.pause){if(L.pt>.6)orgClose();return}fire();clearInterval(fh);fh=setInterval(fire,280)},
+  ok:()=>{if(L&&L.pause){if(L.pt>.6)orgClose();return}if(!L&&near!=null)$('#act').click();else jump()},
+  lis:()=>{const b=$('#lsnd');if(b&&b.classList.contains('on'))b.click();else{const b2=$('#lqp');if(b2&&b2.offsetParent!==null)b2.click()}}};
+ document.querySelectorAll('#vpad .vp-b button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();ainit();b.classList.add('on');if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}act[b.dataset.k]()});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{b.classList.remove('on');if(b.dataset.k==='fire')clearInterval(fh)}))});
+ $('#vpO').onclick=()=>togglePause();})();
 let fireHold=null;$('#fire').addEventListener('pointerdown',e=>{e.preventDefault();ainit();fire();clearInterval(fireHold);fireHold=setInterval(fire,280)});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#fire').addEventListener(ev,()=>clearInterval(fireHold)));
 const tib=[[1000,1500],[560,820],[2300,1650],[1650,1900],[2950,1150],[2650,2300],[3150,600],[2250,1010],[400,1650]].map(([x,y])=>mk('shade',x,Math.min(y,floorY(x)-90),{respawn:true}));
 [[700,1300],[1400,600],[2600,700],[3400,800],[2000,1500],[1200,1750],[3000,2150],[500,2000]].forEach(([x,y])=>tib.push(mk('shade',x,Math.min(y,floorY(x)-90),{respawn:true})));
